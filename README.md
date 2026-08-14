@@ -49,7 +49,7 @@ After encrypting or decrypting a message, the program will ask if you want to co
 Clone the repository
 
 ```bash
-git clone https://github.com/Maheva-Christan/cipher.git
+git clone https://github.com/M-Christan/cipher.git
 ```
 
 Move into the repository
