@@ -1,6 +1,6 @@
 
-from utilities import format_message
-from constants import ALPHABET, ASCII_A
+from src.utils import format_message
+from src.constants import ALPHABET, ASCII_A
 
 def affine_cipher(message, keys, decipher = False):
     """This function will encryptand decrypt message using affine cipher"""

@@ -1,6 +1,6 @@
 
-from utilities import format_message
-from constants import ASCII_A, ALPHABET, ATBASH_DIGITS
+from src.utils import format_message
+from src.constants import ASCII_A, ALPHABET, ATBASH_DIGITS
 
 def atbash_cipher(message):
     """This function will encrypt and decrypt message using atbash cipher"""

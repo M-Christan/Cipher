@@ -8,8 +8,11 @@ Currently, the project includes 11 ciphers.
 ## Features
 
 - This project combines various classical cipher
+
 - Each cipher follows its own rule
+
 - Encryption and decryption are available for each cipher
+
 - Ability to decrypt messages encrypted by another program, if the required information for the decryption is known
 
 ---
@@ -17,18 +20,30 @@ Currently, the project includes 11 ciphers.
 ## Implemented Ciphers
 
 - Ceasar cipher
+
 - Atbash cipher
+
 - Vigenere cipher
+
 - Affine cipher
+
 - Phone cipher
+
 - Morse code
+
 - Polybius cipher
+
 - Baconian cipher
+
 - Playfair cipher
+
 - ADFGVX cipher
+
 - Bifid cipher
 
 The Phone cipher is not a classical cipher. It is based on the digits of the mobile phone keypad and the letters associated with each digit.
+
+**NB:** During the Playfair's decryption there may be a `X` character added between or in the end of the message. The X character added in the middle of the message is always putted between two same character from the original message. The X character added in the end of the decrypted message is just putted there in accordance of the number of character in the original message. Please ignore just those X character if it's not supposed to be there.
 
 ---
 
@@ -79,28 +94,32 @@ cipher/
 |--- LICENSE
 |--- README.md
 |
-|--- cipher/
-|    |--- __init__.py
-|    |--- adfgvx.py
-|    |--- affine.py
-|    |--- atbash.py
-|    |--- baconian.py
-|    |--- bifid.py
-|    |--- cesar.py
-|    |--- morse.py
-|    |--- phone.py
-|    |--- playfair.py
-|    |--- polybe.py
-|    |--- vigenere.py
-|
-|--- utilities/
-     |--- __init__.py
-     |--- cipher_enum.py
-     |--- format_string.py
-     |--- menu.py
-     |--- table.py
-     |--- user_input.py
-     |--- verify_prime_number.py
+|--- src/
+     |--- constants.py
+     |--- logo.py
+     |
+     |--- cipher/
+     |    |--- __init__.py
+     |    |--- adfgvx.py
+     |    |--- affine.py
+     |    |--- atbash.py
+     |    |--- baconian.py
+     |    |--- bifid.py
+     |    |--- cesar.py
+     |    |--- morse.py
+     |    |--- phone.py
+     |    |--- playfair.py
+     |    |--- polybe.py
+     |    |--- vigenere.py
+     |
+     |--- utils/
+          |--- __init__.py
+          |--- cipher_enum.py
+          |--- format_string.py
+          |--- menu.py
+          |--- table.py
+          |--- user_input.py
+          |--- verify_prime_number.py
 ```
 
 ---
@@ -110,12 +129,6 @@ cipher/
 - No graphical user interface (GUI)
 - Punctuation is not supported by every cipher
 - Some ciphers do not support digits
-
----
-
-## Future Improvements
-
-- Add more ciphers to the project
 
 ---
 

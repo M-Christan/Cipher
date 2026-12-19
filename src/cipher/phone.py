@@ -1,6 +1,6 @@
 
-from utilities import format_message
-from constants import PHONE_DIGITS
+from src.utils import format_message
+from src.constants import PHONE_DIGITS
 
 def phone_cipher(message):
     """This function will encrypt the messge as the number in the mobile phone"""

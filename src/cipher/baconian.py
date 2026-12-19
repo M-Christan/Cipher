@@ -1,8 +1,8 @@
 
 import re
 
-from utilities import format_message
-from constants import BACONIAN_CODE
+from src.utils import format_message
+from src.constants import BACONIAN_CODE
 
 def baconian_cipher(message):
     """This funtion will encrypt message using baconian cipher"""

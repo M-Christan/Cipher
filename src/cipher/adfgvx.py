@@ -1,6 +1,6 @@
 
-from utilities import format_message
-from constants import ADFGVX_TABLE, ADFGVX_MATCHES
+from src.utils import format_message
+from src.constants import ADFGVX_TABLE, ADFGVX_MATCHES
 
 def adfgvx_cipher(message, key_word):
     """This function will encrypt message using ADFGVX cipher"""

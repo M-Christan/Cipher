@@ -2,23 +2,23 @@
 import re
 import sys
 
-from constants import POLYBE_TABLE
-from utilities import CESAR, ADFGVX, AFFINE, ATBASH, MORSE, PHONE, PLAYFAIR, POLYBE, BACONIAN, BIFID, VIGENERE
-from utilities import entry, enter_string_key, enter_shift, enter_message, enter_digits_key
-from utilities import is_prime_number
-from utilities import encrypt_or_decrypt_message, main_menu
-from cipher import cesar_cipher
-from cipher import phone_decipher, phone_cipher
-from cipher import atbash_cipher
-from cipher import vigenere_cipher
-from cipher import affine_cipher
-from cipher import morse_cipher, morse_decipher
-from cipher import polybe_cipher, polybe_decipher
-from cipher import baconian_cipher, baconian_decipher
-from cipher import polybe_cipher, polybe_decipher
-from cipher import playfair_cipher
-from cipher import adfgvx_cipher, adfgvx_decipher
-from cipher import bifid_cipher, bifid_decipher
+from src.constants import POLYBE_TABLE
+from src.utils import CESAR, ADFGVX, AFFINE, ATBASH, MORSE, PHONE, PLAYFAIR, POLYBE, BACONIAN, BIFID, VIGENERE
+from src.utils import entry, enter_string_key, enter_shift, enter_message, enter_digits_key
+from src.utils import is_prime_number
+from src.utils import encrypt_or_decrypt_message, main_menu
+from src.cipher import cesar_cipher
+from src.cipher import phone_decipher, phone_cipher
+from src.cipher import atbash_cipher
+from src.cipher import vigenere_cipher
+from src.cipher import affine_cipher
+from src.cipher import morse_cipher, morse_decipher
+from src.cipher import polybe_cipher, polybe_decipher
+from src.cipher import baconian_cipher, baconian_decipher
+from src.cipher import polybe_cipher, polybe_decipher
+from src.cipher import playfair_cipher
+from src.cipher import adfgvx_cipher, adfgvx_decipher
+from src.cipher import bifid_cipher, bifid_decipher
 
 
 def menu_for_cipher(cipher):
@@ -130,6 +130,38 @@ def menu_for_cipher(cipher):
                 print(f"\nDecrypted message: {decrypted_message}")
                 continue
 
+            elif cipher == MORSE:
+                print("Separate all morse combination with a space")
+
+                message = enter_message()
+
+                decrypted_message = morse_decipher(message)
+
+                print(f"\nDecrypted message: {decrypted_message}")
+                continue
+
+            elif cipher == BACONIAN:
+                print("Separate all baconian combination with a space")
+
+                message = enter_message()
+
+                decrypted_message = baconian_decipher(message)
+
+                print(f"\nDecrypted message: {decrypted_message}")
+                continue
+            
+            elif cipher == PLAYFAIR:
+                print("There are some X character added between or in the end of the decrypted message.")
+                print("See the NB in the README.md file, section Implemented Ciphers for more details")
+
+                message = enter_message()
+                key = enter_string_key()
+
+                decrypted_message = playfair_cipher(message, key, True)
+
+                print(f"\nDecrypted message: {decrypted_message}")
+                continue
+
             message = enter_message()
 
             if cipher == CESAR:
@@ -168,18 +200,6 @@ def menu_for_cipher(cipher):
 
             elif cipher == PHONE:
                 decrypted_message = "\n" + phone_decipher(message)
-
-            elif cipher == MORSE:
-                print("Separate all morse combination with a space")
-                decrypted_message = morse_decipher(message)
-
-            elif cipher == BACONIAN:
-                print("Separate all baconian combination with a space")
-                decrypted_message = baconian_decipher(message)
-
-            elif cipher == PLAYFAIR:
-                key = enter_string_key()
-                decrypted_message = playfair_cipher(message, key, True)
 
             elif cipher == BIFID:
                 key = enter_string_key()
@@ -243,3 +263,6 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         print("\nThanks for using this program")
         sys.exit()
+    
+    except Exception as e:
+        print(f"An error occured: {e}")

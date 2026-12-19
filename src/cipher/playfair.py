@@ -1,6 +1,6 @@
 
-from utilities import format_message
-from utilities import create_table
+from src.utils import format_message
+from src.utils import create_table
 
 def playfair_cipher(message, key, decipher = False):
     """This function will encrypt and decrypt message using playfair cipher"""
@@ -64,16 +64,5 @@ def playfair_cipher(message, key, decipher = False):
     for combination in crypted_coords: # This block will transform the encrypted coordonates into characters
         for letter in combination:
             result.append(final_table[letter[0]][letter[1]])
-
-
-    if decipher: # This block will take off the 'X' character between the crypted message
-        i = 0
-        while i < len(result):
-            if result[i] == "X":
-                if i + 1 < len(result):
-                    if result[i + 1] == result[i - 1]:
-                        result.pop(i)
-
-            i += 1
     
     return "".join(result)

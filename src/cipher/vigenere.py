@@ -1,6 +1,6 @@
 
-from utilities import format_message
-from constants import ASCII_A, ALPHABET
+from src.utils import format_message
+from src.constants import ASCII_A, ALPHABET
 
 def vigenere_cipher(message, key="VIGENERE", decipher = False):
     """This function will encrypt and decrypt message using vigenere cipher"""

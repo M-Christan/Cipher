@@ -1,8 +1,8 @@
 
 import re
 
-from utilities import format_message
-from constants import MORSE_CODE
+from src.utils import format_message
+from src.constants import MORSE_CODE
 
 def morse_cipher(message):
     """This function will encrypt the message into morse"""

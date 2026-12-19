@@ -1,7 +1,7 @@
 
 import os
 
-from logo import CIPHER_LOGO
+from src.logo import CIPHER_LOGO
 
 def encrypt_or_decrypt_message():
     """This is a simple function to display the menu for each cipher"""

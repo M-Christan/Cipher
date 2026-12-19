@@ -1,6 +1,6 @@
 
-from utilities import format_message
-from constants import POLYBE_TABLE
+from src.utils import format_message
+from src.constants import POLYBE_TABLE
 
 def polybe_cipher(message, table):
     """This function will encrypt message using polybe cipher"""

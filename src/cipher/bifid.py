@@ -1,5 +1,5 @@
 
-from utilities import format_message, create_table
+from src.utils import format_message, create_table
 from .polybe import polybe_cipher
 
 def bifid_cipher(message, key):
@@ -16,7 +16,7 @@ def bifid_cipher(message, key):
     i = 0
     split_coords = []
     while i < len(coords): # Split each coordinate
-        split_coords.append(message[i] + message[i + 1])
+        split_coords.append(coords[i] + coords[i + 1])
         i += 2
 
     rows = ""
