@@ -22,15 +22,23 @@ def playfair_cipher(message, key, decipher = False):
     while n < len(message): # This block will arrange correctly the couple of message in respecting the rules of playfair
         if message[n].isalpha():
             if n + 1 < len(message) and message[n + 1].isalpha():
-                if message[n] == message[n + 1]: # if two same letters is supposed to be in couple
+                if message[n] == message[n + 1] and message[n] != "X": # if two same letters is supposed to be in couple
                     pair_of_message.append(message[n] + "X") # The letters will be separed by 'X' character
+                    n += 1
+                elif message[n] == "X" and message[n + 1] == "X": # if the two same letter who supposed to be in couple is 'X'
+                    pair_of_message.append(message[n] + "Q") # The letter will be separated by 'Q' character
                     n += 1
                 else:
                     pair_of_message.append(message[n] + message[n + 1]) # If the letters are in a differents row and differents column
                     n += 2
             else:
-                pair_of_message.append(message[n] + "X") # if the the last letter has no couple, it will be coupled with 'X' character
-                n += 1
+                if message[n] == "X":
+                    pair_of_message.append(message[n] + "Q") # if the last letter which has no couple is 'X', it will be coupled with 'Q' character
+                    n += 1
+                else:
+                    pair_of_message.append(message[n] + "X") # if the the last letter has no couple, it will be coupled with 'X' character
+                    n += 1  
+
         else:
             n += 1
 
@@ -64,5 +72,5 @@ def playfair_cipher(message, key, decipher = False):
     for combination in crypted_coords: # This block will transform the encrypted coordonates into characters
         for letter in combination:
             result.append(final_table[letter[0]][letter[1]])
-    
+
     return "".join(result)

@@ -43,7 +43,14 @@ Currently, the project includes 11 ciphers.
 
 The Phone cipher is not a classical cipher. It is based on the digits of the mobile phone keypad and the letters associated with each digit.
 
-**NB:** During the Playfair's decryption there may be a `X` character added between or in the end of the message. The X character added in the middle of the message is always putted between two same character from the original message. The X character added in the end of the decrypted message is just putted there in accordance of the number of character in the original message. Please ignore just those X character if it's not supposed to be there.
+**NB:** During the Playfair's decryption there may be a `X` or `Q` character added between or in the end of the message:
+- The X character added in the middle of the message is always putted between two same character who is following each other from the original message.
+
+- The X character added in the end of the decrypted message is just putted there in accordance of the number of character in the original message.
+
+- The Q character is added between two `x` character who is following each other. So Q is used to separate them.
+
+*Please ignore just those `X` or `Q` character if it's not supposed to be there.*
 
 ---
 
@@ -89,10 +96,20 @@ No additional packages or installation are required.
 cipher/
 |
 |--- main.py
-|--- constants.py
-|--- logo.py
 |--- LICENSE
 |--- README.md
+|
+|--- one_file/
+|    |--- one_file.py
+|    |--- README.md
+|
+|--- Screenshot/
+|    |--- Screenshot-1.png
+|    |--- Screenshot-2.png
+|    |--- Screenshot-3.png
+|    |--- Screenshot-4.png
+|    |--- Screenshot-5.png
+|    |--- Screenshot-6.png
 |
 |--- src/
      |--- constants.py
@@ -127,7 +144,9 @@ cipher/
 ## Limitations
 
 - No graphical user interface (GUI)
+
 - Punctuation is not supported by every cipher
+
 - Some ciphers do not support digits
 
 ---

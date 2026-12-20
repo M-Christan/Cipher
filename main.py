@@ -151,7 +151,7 @@ def menu_for_cipher(cipher):
                 continue
             
             elif cipher == PLAYFAIR:
-                print("There are some X character added between or in the end of the decrypted message.")
+                print("There are some X or Q character added between or in the end of the decrypted message.")
                 print("See the NB in the README.md file, section Implemented Ciphers for more details")
 
                 message = enter_message()
